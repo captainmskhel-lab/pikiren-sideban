@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: ui-sans-serif, system-ui, "Inter", sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+}
+
+html,
+body {
+  background-color: theme("colors.base");
+  color: theme("colors.ink.DEFAULT");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Ambient warmth — a single, very subtle gradient so the surface doesn't feel flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(124, 196, 209, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(94, 168, 182, 0.05), transparent 60%);
+  z-index: 0;
+}
+
+body > div {
+  position: relative;
+  z-index: 1;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: rgba(124, 196, 209, 0.28);
+    color: #f5f8fc;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-elevated border border-line-soft rounded-2xl shadow-card;
+  }
+  .card-quiet {
+    @apply bg-elevated/60 border border-line-soft/70 rounded-2xl;
+  }
+  .card-interactive {
+    @apply card transition duration-200 ease-premium
+           hover:border-line hover:bg-elevated-2/80
+           hover:shadow-[0_2px_2px_rgba(0,0,0,0.20),_0_12px_32px_-12px_rgba(0,0,0,0.45)]
+           focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40
+           focus-visible:border-accent/40;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full
+           px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.005em]
+           border border-line bg-elevated text-ink
+           transition duration-150 ease-premium
+           hover:bg-elevated-2 hover:border-line
+           active:scale-[0.985]
+           disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-base border-accent
+           hover:bg-accent/90 hover:border-accent
+           shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_6px_18px_-8px_rgba(124,196,209,0.55)];
+  }
+  .btn-ghost {
+    @apply btn bg-transparent border-transparent text-ink-soft hover:text-ink hover:bg-elevated/60;
+  }
+  .btn-danger {
+    @apply btn text-rose-soft border-rose-soft/30 bg-transparent
+           hover:bg-rose-soft/10 hover:border-rose-soft/50;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line-soft bg-surface/70 px-3.5 py-2.5
+           text-[15px] text-ink outline-none transition duration-150 ease-premium
+           placeholder:text-ink-faint
+           focus:border-accent-soft/60 focus:bg-surface focus:ring-2 focus:ring-accent/15;
+  }
+  .textarea-bare {
+    @apply w-full bg-transparent outline-none resize-none text-ink placeholder:text-ink-faint;
+  }
+
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full border border-line-soft
+           px-2 py-0.5 text-[10.5px] font-medium tracking-wide text-ink-soft;
+  }
+  .badge-accent {
+    @apply badge text-accent border-accent/30 bg-accent-tint;
+  }
+  .badge-amber {
+    @apply badge text-amber-soft border-amber-soft/30 bg-amber-soft/10;
+  }
+  .badge-muted {
+    @apply badge text-ink-mute border-line/70;
+  }
+
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-line to-transparent;
+  }
+
+  .section-title {
+    @apply text-[13px] font-medium tracking-[-0.005em] text-ink-soft;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2a3d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3a52;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
