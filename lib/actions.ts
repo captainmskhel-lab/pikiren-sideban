@@ -150,7 +150,7 @@ export async function signOut() {
 
 export async function sendMagicLink(email: string) {
   const supabase = createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pikiren-sideban.vercel.app";
   const { error } = await supabase.auth.signInWithOtp({
     email: email.trim(),
     options: { emailRedirectTo: `${site}/auth/callback` }

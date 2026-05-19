@@ -28,8 +28,8 @@ npm install
 1. Create a Supabase project at https://supabase.com
 2. Open the SQL editor and run `supabase/schema.sql`
 3. In **Authentication → URL Configuration**:
-   - Site URL: `http://localhost:3000` (and your Vercel URL in production)
-   - Redirect URLs: include `http://localhost:3000/auth/callback` and `https://<your-vercel-domain>/auth/callback`
+   - Site URL: `https://pikiren-sideban.vercel.app` (and your Vercel URL in production)
+   - Redirect URLs: include `https://pikiren-sideban.vercel.app/auth/callback` and `https://<your-vercel-domain>/auth/callback`
 
 ### 3. Env
 
@@ -38,7 +38,7 @@ Copy `.env.local.example` to `.env.local` and fill:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_URL=https://pikiren-sideban.vercel.app
 ```
 
 ### 4. Run
@@ -47,7 +47,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 npm run dev
 ```
 
-Open http://localhost:3000 — you'll be redirected to `/login`. Enter your email, click the magic link in your inbox.
+Open https://pikiren-sideban.vercel.app — you'll be redirected to `/login`. Enter your email, click the magic link in your inbox.
 
 ### 5. Deploy
 
